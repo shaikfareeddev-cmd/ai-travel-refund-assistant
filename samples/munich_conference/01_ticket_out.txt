@@ -1,0 +1,9 @@
+RailCo
+Online-Ticket
+Fahrkarte Flexpreis 2. Klasse
+Ausgestellt am 20.02.2027
+Hinfahrt am 10.03.2027
+ab 07:04 Kassel Hbf
+an 11:02 München Hbf
+ICE 1001
+Gesamtpreis 89,90 €

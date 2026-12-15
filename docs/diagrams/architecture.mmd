@@ -1,0 +1,33 @@
+flowchart TB
+  classDef ui fill:#e8f4ee,stroke:#0b6e4f,color:#0b3d2e
+  classDef ai fill:#eef2ff,stroke:#4f46e5,color:#1e1b4b
+  classDef det fill:#fff7e6,stroke:#b54708,color:#3d2300
+  classDef store fill:#f2f4f7,stroke:#667085,color:#1d2430
+  classDef priv fill:#fef3f2,stroke:#b42318,color:#4a0f0b
+
+  subgraph Browser
+    T["Traveller UI<br/>upload · check · answer · submit"]:::ui
+    H["HR review UI<br/>evidence · citations · audit"]:::ui
+  end
+  subgraph Server["Own local server · nothing leaves it"]
+    A["Auth & roles<br/>scrypt · signed session"]:::det
+    O["OCR<br/>Tesseract"]:::ai
+    M["PII masking<br/>names · cards · IBAN · IDs"]:::priv
+    L["Local LLM<br/>Ollama"]:::ai
+    R["Rule extractor<br/>patterns + snippets"]:::det
+    G["Reconcile & ground<br/>confidence + evidence"]:::det
+    TL["Timeline & trip facts"]:::det
+    Q["Targeted questions"]:::det
+    E["Rules engine<br/>rules.yaml · versioned"]:::det
+    KB["RAG knowledge base<br/>BM25 + embeddings"]:::ai
+    DB[("SQLite<br/>cases · users")]:::store
+    PS[("Pseudonym table<br/>separate")]:::priv
+  end
+  T --> A
+  H --> A
+  A --> O --> M --> L & R
+  L & R --> G --> TL --> Q --> E
+  E -- "rule id → § citation" --> KB
+  KB --> L
+  E --> DB
+  M --> PS

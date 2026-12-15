@@ -1,0 +1,55 @@
+classDiagram
+  direction LR
+  class Case {
+    id
+    owner
+    status: draft|submitted|returned|reviewed
+    hr_notes
+  }
+  class TripApplication {
+    traveller (pseudonym)
+    destination
+    purpose
+    planned_start / planned_end
+  }
+  class Receipt {
+    category · vendor · amount · currency
+    start · end · nights · route
+    meals_included
+    raw_text (masked)
+    pii_masked counts
+    verified_by_traveller
+  }
+  class FieldEvidence {
+    source: llm|rules|llm+rules|user
+    confidence
+    snippet · note
+  }
+  class TripFacts {
+    departure_time · return_time
+    private_days
+    meals_provided
+  }
+  class Question {
+    code · kind · options
+    reason ("why we ask")
+    answer
+  }
+  class Claim {
+    total · professional_share
+    rules_version
+  }
+  class ClaimLine {
+    amount · rule_id
+    explanation
+    sources · citations
+  }
+  class AuditEntry { at · actor · action }
+  Case "1" --> "1" TripApplication
+  Case "1" --> "*" Receipt
+  Receipt "1" --> "*" FieldEvidence
+  Case "1" --> "1" TripFacts
+  Case "1" --> "*" Question
+  Case "1" --> "1" Claim
+  Claim "1" --> "*" ClaimLine
+  Case "1" --> "*" AuditEntry

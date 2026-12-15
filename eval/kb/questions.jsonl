@@ -1,0 +1,50 @@
+{"q": "How much is the daily allowance for a full day away?", "gold": ["3-1-multi-day-trips"], "lang": "en"}
+{"q": "Wie viel Tagegeld bekomme ich für einen ganzen Tag?", "gold": ["3-1-multi-day-trips"], "lang": "de"}
+{"q": "What do I get on the day I travel back home?", "gold": ["3-1-multi-day-trips"], "lang": "en"}
+{"q": "Gibt es Tagegeld am Anreisetag?", "gold": ["3-1-multi-day-trips"], "lang": "de"}
+{"q": "I was away for 6 hours on a one-day trip, do I get a per diem?", "gold": ["3-2-one-day-trips"], "lang": "en"}
+{"q": "Eintägige Reise über 8 Stunden – wie viel?", "gold": ["3-2-one-day-trips"], "lang": "de"}
+{"q": "My day trip went past midnight without a hotel. How is the allowance assigned?", "gold": ["3-2-one-day-trips"], "lang": "en"}
+{"q": "Breakfast was included in the hotel price. Does that change my allowance?", "gold": ["3-3-meals-provided-free-of-charge"], "lang": "en"}
+{"q": "Das Frühstück war im Hotel inklusive – wird das Tagegeld gekürzt?", "gold": ["3-3-meals-provided-free-of-charge"], "lang": "de"}
+{"q": "The conference gave us a free lunch, what happens?", "gold": ["3-3-meals-provided-free-of-charge", "6-1-conference-and-registration-fees"], "lang": "en"}
+{"q": "Can I claim my restaurant receipt?", "gold": ["3-3-meals-provided-free-of-charge"], "lang": "en"}
+{"q": "Werden Restaurantbelege erstattet?", "gold": ["3-3-meals-provided-free-of-charge"], "lang": "de"}
+{"q": "How much is deducted for a provided dinner?", "gold": ["3-3-meals-provided-free-of-charge"], "lang": "en"}
+{"q": "I added two holiday days after the conference. What is paid for them?", "gold": ["3-4-private-days"], "lang": "en"}
+{"q": "Was passiert mit privaten Urlaubstagen?", "gold": ["3-4-private-days"], "lang": "de"}
+{"q": "What is the maximum hotel cost per night?", "gold": ["4-1-hotel-with-receipt"], "lang": "en"}
+{"q": "Hotel kostet mehr als erlaubt wegen einer Messe – was tun?", "gold": ["4-1-hotel-with-receipt"], "lang": "de"}
+{"q": "I stayed with friends instead of a hotel. Do I get anything?", "gold": ["4-2-overnight-stay-without-receipt"], "lang": "en"}
+{"q": "Übernachtung ohne Hotelrechnung – gibt es eine Pauschale?", "gold": ["4-2-overnight-stay-without-receipt"], "lang": "de"}
+{"q": "Is my train ticket reimbursed?", "gold": ["5-1-public-transport"], "lang": "en"}
+{"q": "Wird die Fahrkarte für den Zug erstattet?", "gold": ["5-1-public-transport"], "lang": "de"}
+{"q": "Can I get my subway day ticket back?", "gold": ["5-1-public-transport"], "lang": "en"}
+{"q": "How much per km for my car?", "gold": ["5-2-private-car"], "lang": "en"}
+{"q": "Ich fahre mit dem eigenen Auto – wie viel pro Kilometer?", "gold": ["5-2-private-car"], "lang": "de"}
+{"q": "Is the conference registration fee reimbursed?", "gold": ["6-1-conference-and-registration-fees"], "lang": "en"}
+{"q": "Wird die Teilnahmegebühr der Tagung bezahlt?", "gold": ["6-1-conference-and-registration-fees"], "lang": "de"}
+{"q": "My hotel bill is in Swiss francs. How is it converted?", "gold": ["6-2-costs-in-foreign-currency"], "lang": "en"}
+{"q": "Rechnung in Dollar – welcher Wechselkurs?", "gold": ["6-2-costs-in-foreign-currency"], "lang": "de"}
+{"q": "When do I have to approve a business trip?", "gold": ["1-scope-and-approval"], "lang": "en"}
+{"q": "Muss die Dienstreise vorher genehmigt werden?", "gold": ["1-scope-and-approval"], "lang": "de"}
+{"q": "How do I submit my claim and who approves it?", "gold": ["2-submitting-a-claim"], "lang": "en"}
+{"q": "Bis wann muss ich die Reisekostenabrechnung einreichen?", "gold": ["2-submitting-a-claim"], "lang": "de"}
+{"q": "I lost my train ticket, what now?", "gold": ["what-if-i-lost-a-receipt"], "lang": "en"}
+{"q": "Beleg verloren – was nun?", "gold": ["what-if-i-lost-a-receipt"], "lang": "de"}
+{"q": "Do I have to keep the paper receipts?", "gold": ["do-i-need-to-keep-the-original-paper-receipts"], "lang": "en"}
+{"q": "Is a taxi reimbursed?", "gold": ["is-a-taxi-reimbursed"], "lang": "en"}
+{"q": "Wird ein Taxi bezahlt, wenn nachts kein Bus fährt?", "gold": ["is-a-taxi-reimbursed"], "lang": "de"}
+{"q": "Can my employer pay for my rail discount card?", "gold": ["is-a-rail-discount-card-reimbursed"], "lang": "en"}
+{"q": "Is my personal data on receipts protected?", "gold": ["how-is-my-personal-data-protected"], "lang": "en"}
+{"q": "Werden meine Daten geschützt?", "gold": ["how-is-my-personal-data-protected"], "lang": "de"}
+{"q": "Can I bring my dog to the office?", "gold": [], "lang": "en"}
+{"q": "What is the weather in Munich?", "gold": [], "lang": "en"}
+{"q": "Wer ist der Präsident des Bundestages?", "gold": [], "lang": "de"}
+{"q": "How many vacation days do I have per year?", "gold": [], "lang": "en"}
+{"q": "Wie beantrage ich Elternzeit?", "gold": [], "lang": "de"}
+{"q": "Which laptop should I buy for my research?", "gold": [], "lang": "en"}
+{"q": "Can I work from home on Fridays?", "gold": [], "lang": "en"}
+{"q": "Wann ist die Mensa geöffnet?", "gold": [], "lang": "de"}
+{"q": "What is my salary grade?", "gold": [], "lang": "en"}
+{"q": "Wie melde ich mich krank?", "gold": [], "lang": "de"}

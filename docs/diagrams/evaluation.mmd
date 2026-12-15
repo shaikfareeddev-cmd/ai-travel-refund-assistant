@@ -1,0 +1,13 @@
+flowchart TD
+  classDef d fill:#f2f4f7,stroke:#667085
+  classDef e fill:#eef2ff,stroke:#4f46e5
+  S["synthetic trips<br/>seeded generator"]:::d --> DG["scan degradation<br/>levels 0–3"]:::d
+  R["approved real receipts<br/>(next phase)"]:::d -.-> OCR
+  DG --> OCR["OCR (cached)"] --> MO["modes: rules_only · ai_only · hybrid"]
+  MO --> E1["E1 accuracy + 95% cluster-bootstrap CI"]:::e
+  MO --> E2["E2 McNemar paired tests"]:::e
+  MO --> E3["E3 calibration: ECE · AUROC · flag recall"]:::e
+  MO --> E5["E5 per-field error analysis"]:::e
+  MO --> SIM["simulated traveller (oracle)"] --> E4["E4 end-to-end claims:<br/>correct total · questions · completeness"]:::e
+  QA["50 questions DE/EN<br/>dev / test split"]:::d --> KBE["RAG benchmark:<br/>Hit@k · MRR · abstention · per language"]:::e
+  E1 & E2 & E3 & E4 & E5 --> REP["REPORT.md + figures<br/>seed · versions · code hash"]

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Travel Refund Assistant – Traveller</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <h1>Travel Refund Assistant</h1><span class="badge" id="mode">…</span>
+  <span class="sp"></span><span id="status"></span><span id="user" style="font-size:14px"></span>
+</header>
+<main>
+  <!-- 1. trip -->
+  <section class="card" id="s-trip">
+    <h2><span class="step">1</span> Your trip</h2>
+    <div id="my-claims"></div>
+    <div id="trip-form">
+      <p class="muted">Enter the data from your approved travel application – or load a synthetic demo trip.</p>
+      <div class="grid">
+        <label>Name<input id="t-traveller" value=""></label>
+        <label>Destination<input id="t-destination"></label>
+        <label>Purpose<input id="t-purpose"></label>
+        <label>Approved from<input id="t-start" type="date"></label>
+        <label>Approved until<input id="t-end" type="date"></label>
+        <label>Private extension planned?<select id="t-private"><option value="false">No</option><option value="true">Yes</option></select></label>
+      </div>
+      <div class="row" style="margin-top:12px"><button class="primary" id="b-create">Start claim</button><button id="b-demo">Load demo trip</button></div>
+      <details style="margin-top:12px"><summary class="muted">How your data is protected</summary><div class="muted">
+        Receipts are read on local machines only (local AI, no cloud). Personal data the claim does not need –
+        names, addresses, e-mail, phone, card/IBAN, customer and rail-card numbers, birth dates – is masked before the AI
+        or anyone else sees it, and the original files are not stored. Your claim is stored under a pseudonym.
+        You can download everything stored about your claim or delete it at any time.</div></details>
+    </div>
+    <div id="trip-view" hidden></div>
+  </section>
+
+  <div id="work" hidden>
+  <!-- 2. upload -->
+  <section class="card">
+    <h2><span class="step">2</span> Upload receipts</h2>
+    <div class="drop" id="drop">Drop tickets, hotel bills and other receipts here (PDF, photo, scan) or <label style="color:var(--accent);cursor:pointer;text-decoration:underline">choose files<input type="file" id="file" multiple hidden accept=".pdf,.png,.jpg,.jpeg,.tif,.tiff,.txt"></label>
+      <div class="muted" style="margin-top:6px">Processed locally – documents are not sent to external services.</div></div>
+    <div id="uploading" class="muted" hidden style="margin-top:8px">Reading documents…</div>
+  </section>
+
+  <!-- 3. check receipts -->
+  <section class="card">
+    <h2><span class="step">3</span> Check what we read <span class="muted" id="rc-count"></span></h2>
+    <p class="muted">Fields marked <span class="badge b-warn">check</span> are uncertain. Correct anything that is wrong, then confirm each receipt.</p>
+    <div id="receipts"></div>
+  </section>
+
+  <!-- 4. questions -->
+  <section class="card">
+    <h2><span class="step">4</span> A few questions <span class="muted" id="q-count"></span></h2>
+    <div id="questions"></div>
+  </section>
+
+  <!-- 5. timeline -->
+  <section class="card">
+    <h2><span class="step">5</span> Your journey</h2>
+    <div class="row" style="margin-bottom:10px">
+      <label class="f">Trip started (left home/office)<input type="datetime-local" id="f-dep"></label>
+      <label class="f">Trip ended (back home/office)<input type="datetime-local" id="f-ret"></label>
+      <button id="b-times">Save times</button>
+    </div>
+    <div id="days" class="row" style="margin-bottom:10px"></div>
+    <ul class="tl" id="timeline"></ul>
+  </section>
+
+  <!-- rules assistant -->
+  <section class="card">
+    <h2>Ask about the travel rules</h2>
+    <p class="muted">Answers come only from the travel guidelines and always cite the section. If the guidelines don't cover it, the assistant says so.</p>
+    <div class="row"><input id="kb-q" style="flex:1;min-width:240px" placeholder="e.g. Is a taxi reimbursed? / Wird das Frühstück abgezogen?">
+      <button class="primary" id="kb-ask" data-always="1">Ask</button></div>
+    <div id="kb-a" style="margin-top:10px"></div>
+  </section>
+
+  <!-- 6. claim -->
+  <section class="card">
+    <h2><span class="step">6</span> Claim draft</h2>
+    <div id="issues"></div>
+    <table><thead><tr><th>Day</th><th>Item</th><th>How it was calculated</th><th class="num">Amount</th></tr></thead><tbody id="lines"></tbody></table>
+    <div class="row" style="justify-content:space-between;margin-top:14px">
+      <div class="muted" id="rules-version"></div>
+      <div class="row"><span>Total</span><span class="total" id="total"></span></div>
+    </div>
+    <div id="hrnotes"></div>
+    <div class="row" style="margin-top:14px;justify-content:flex-end">
+      <button id="b-export" data-always="1">Download my data</button>
+      <button id="b-delete" data-always="1">Delete claim</button>
+      <span class="sp" style="flex:1"></span>
+      <span class="muted">The assistant prepares a draft. HR checks and decides.</span>
+      <button class="primary" id="b-submit">Submit to HR</button>
+    </div>
+  </section>
+  </div>
+</main>
+<div class="toast" id="toast"></div>
+<dialog id="sec-dlg" style="max-width:640px;border:1px solid var(--line);border-radius:10px"><h3 id="sec-title" style="margin-top:0"></h3><div class="muted" id="sec-doc"></div><pre id="sec-text"></pre><button onclick="this.closest('dialog').close()">Close</button></dialog>
+<script src="common.js"></script>
+<script src="traveller.js"></script>
+</body>
+</html>

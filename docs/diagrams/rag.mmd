@@ -1,0 +1,16 @@
+flowchart TB
+  classDef ok fill:#ecfdf3,stroke:#067647,color:#053321
+  classDef warn fill:#fffaeb,stroke:#b54708,color:#3d2300
+  Q["Traveller question<br/>(DE / EN)"] --> M["mask personal data"]
+  M --> R1["BM25<br/>+ bilingual synonyms<br/>+ compound splitting"]
+  M --> R2["dense embeddings<br/>bge-m3 (optional)"]
+  R1 & R2 --> F["Reciprocal Rank Fusion<br/>top-k guideline sections"]
+  F --> X{"covered?<br/>coverage · vocabulary · similarity<br/>thresholds tuned on dev split"}
+  X -- "no" --> AB["abstain: ask HR<br/>+ possibly related sections"]:::warn
+  X -- "yes" --> L["local LLM<br/>answer only from passages, cite [n]"]
+  L --> V{"citations valid?"}
+  V -- "invented [n]" --> C1["remove invalid citations"]
+  V -- "no citation at all" --> EX["show passages only<br/>(extractive)"]:::warn
+  V -- "ok" --> OK["grounded answer with § links"]:::ok
+  C1 --> OK
+  L -- "NOT_IN_GUIDELINES" --> AB

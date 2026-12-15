@@ -1,0 +1,19 @@
+sequenceDiagram
+  autonumber
+  actor Tr as Traveller
+  participant S as Assistant
+  actor HR
+  Tr->>S: approved trip data + receipts (PDF / photo / scan)
+  S->>S: OCR → mask personal data → LLM + rules → reconcile
+  S->>S: timeline → rules engine → draft, issues, § citations
+  S-->>Tr: flagged fields + targeted questions ("why we ask")
+  Tr->>S: corrections, answers, "looks right"
+  S->>S: deterministic recalculation
+  Tr->>S: submit (blocked while issues remain)
+  HR->>S: review evidence, citations, audit log
+  alt something missing or wrong
+    HR-->>Tr: return with note
+  else fine
+    HR->>S: mark as checked
+  end
+  Note over S,HR: no approve / pay function — payment stays in the HR finance system

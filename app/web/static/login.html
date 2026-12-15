@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign in – Travel Refund Assistant</title><link rel="stylesheet" href="app.css"></head>
+<body>
+<header><h1>Travel Refund Assistant</h1><span class="sp"></span><span class="badge">prototype</span></header>
+<main style="max-width:420px">
+  <section class="card">
+    <h2>Sign in</h2>
+    <form id="f" class="grid" style="grid-template-columns:1fr">
+      <label>Username<input id="u" autocomplete="username" required></label>
+      <label>Password<input id="p" type="password" autocomplete="current-password" required></label>
+      <button class="primary" type="submit">Sign in</button>
+    </form>
+    <p class="muted" style="margin-top:14px">Demo mode (synthetic data only): users <b>traveller</b> and <b>hr</b>.
+      The password is the <code>DEMO_PASSWORD</code> you set, or the one generated in
+      <code>data/keys/demo_password</code> on the server.<br>
+      In a pilot this page is replaced by single sign-on (SSO).</p>
+  </section>
+</main>
+<div class="toast" id="toast"></div>
+<script src="common.js"></script>
+<script>
+$("#f").onsubmit = async (e) => {
+  e.preventDefault();
+  const me = await api("POST", "/api/login", { username: $("#u").value, password: $("#p").value });
+  location.href = me.role === "hr" ? "hr.html" : "index.html";
+};
+</script>
+</body></html>

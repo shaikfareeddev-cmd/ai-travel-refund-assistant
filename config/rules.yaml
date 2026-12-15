@@ -1,0 +1,49 @@
+# Reimbursement rules used by app/rules/engine.py
+#
+# !!! PLACEHOLDER VALUES !!!
+# These follow the general structure of the German federal travel-expense law
+# (BRKG) and the per-diem amounts of § 9 (4a) EStG as commonly applied for
+# domestic trips. They MUST be checked and replaced with the rules that the
+# organisation's HR department actually applies (state travel law, internal
+# guidelines, current amounts) before any real use. Every rule has an id that
+# is shown in the claim so HR can trace and correct it.
+
+version: "placeholder-2026-12 (NOT CONFIRMED BY HR)"
+currency: EUR
+
+per_diem:                         # Tagegeld, domestic
+  # amounts by validity period (newest first); the trip's departure date picks the set.
+  # International trips need per-country tables (BMF publishes them yearly) - not implemented yet.
+  rates:
+    - valid_from: "2020-01-01"
+      full_day: 28.00             # absent 24 h
+      partial_day: 14.00          # arrival/departure day of a multi-day trip
+  single_day_min_hours: 8         # one-day trip: partial_day if absent more than this
+  meal_deduction_pct:             # deducted from full_day when a meal is provided
+    breakfast: 20
+    lunch: 40
+    dinner: 40
+  # breakfast on the hotel bill counts as provided on the morning after each night
+  hotel_breakfast_counts_as_provided: true
+
+accommodation:                    # Übernachtungsgeld
+  flat_rate_without_receipt: 20.00
+  max_per_night_with_receipt: 100.00   # TODO HR: actual cap / city-specific caps
+
+mileage:                          # Wegstreckenentschädigung, private car
+  rate_per_km: 0.20
+  max_total: 130.00
+
+reimburse_as_receipted:           # paid as on the receipt, if approved
+  - transport
+  - local_transport
+  - registration
+
+not_reimbursable:
+  meal: "Meals are covered by the per diem; restaurant receipts are not reimbursed separately."
+
+trip_checks:
+  approved_dates_tolerance_days: 1   # warn if the trip starts/ends further away from the approved dates
+  max_trip_days: 92
+
+foreign_currency: blocking        # HR must convert; we do not guess exchange rates

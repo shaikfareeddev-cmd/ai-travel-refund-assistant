@@ -1,0 +1,16 @@
+flowchart TD
+  classDef ok fill:#ecfdf3,stroke:#067647,color:#053321
+  classDef warn fill:#fffaeb,stroke:#b54708,color:#3d2300
+  classDef bad fill:#fef3f2,stroke:#b42318,color:#4a0f0b
+  F["Field from one receipt"] --> B{"LLM value and<br/>rule value?"}
+  B -- "both, equal" --> A1["use it · confidence 0.95"]:::ok
+  B -- "both, different" --> C{"which one appears<br/>in the OCR text?"}
+  C -- "only the LLM's" --> A2["LLM · 0.70 · note"]:::warn
+  C -- "otherwise" --> A3["rule value · 0.50<br/>flag + question"]:::bad
+  B -- "only LLM" --> D{"grounded in text?"}
+  D -- "yes" --> A4["LLM · 0.80"]:::ok
+  D -- "not checkable" --> A5["LLM · 0.65"]:::warn
+  D -- "no" --> A6["LLM · 0.35<br/>flag + question"]:::bad
+  B -- "only rules" --> A7["rules · 0.75"]:::ok
+  A1 & A2 & A3 & A4 & A5 & A6 & A7 --> P["plausibility checks<br/>amount range · end ≥ start · nights = dates"]
+  P --> U["shown to traveller with<br/>evidence snippet + confidence badge"]

@@ -1,0 +1,9 @@
+{
+  "traveller": "Dr. Max Beispiel (synthetic)",
+  "destination": "München",
+  "purpose": "Talk at the Applied Data Science Conference",
+  "planned_start": "2027-03-10",
+  "planned_end": "2027-03-12",
+  "approved_transport": ["train"],
+  "private_extension_declared": false
+}

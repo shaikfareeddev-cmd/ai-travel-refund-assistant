@@ -1,0 +1,11 @@
+flowchart LR
+  classDef priv fill:#fef3f2,stroke:#b42318,color:#4a0f0b
+  classDef ok fill:#ecfdf3,stroke:#067647,color:#053321
+  U["Upload"] --> O["OCR text<br/>(in memory)"]
+  U -. "original file" .-> Z["discarded — never stored"]
+  O --> M["mask: [NAME] [STREET] [EMAIL] [PHONE]<br/>[CARD] (Luhn) [IBAN] [ID] [DOB]"]:::priv
+  M --> L["LLM · rules · storage · UI · HR<br/>see masked text only"]:::ok
+  N["Traveller name"] --> P["HMAC pseudonym P-xxxx"]:::priv
+  P --> C[("case data")]
+  N --> K[("separate key table<br/>mode 600")]:::priv
+  C --> R["export (Art. 15/20)<br/>delete (Art. 17)<br/>retention purge"]:::ok

@@ -1,0 +1,15 @@
+# runtime data, secrets and keys - never commit
+data/
+.env
+*.db
+keys/
+# generated
+eval/data/
+eval/results/ocr_cache/
+eval/results/*.json
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/

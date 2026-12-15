@@ -1,0 +1,19 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr tesseract-ocr-deu
+      - run: pip install -e ".[dev]"
+      - run: ruff check app eval tests
+      - run: pytest --cov=app --cov-report=term-missing
+      - name: retrieval benchmark (keyword part, no LLM needed)
+        run: python -m eval.kb_eval
+      - name: quick extraction experiments (rules only)
+        run: python -m eval.experiments --quick --modes rules_only
+      - uses: actions/upload-artifact@v4
+        with: {name: eval-results, path: eval/results/*.md}

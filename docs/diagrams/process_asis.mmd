@@ -1,0 +1,15 @@
+flowchart TD
+  A([Trip needed]) --> B[Traveller fills travel application]
+  B --> C{Approved?}
+  C -- no --> X([Trip not approved])
+  C -- yes --> D[Trip takes place]
+  D --> E[Traveller fills claim form + receipts]
+  E --> F[HR checks form vs receipts vs rules]
+  F --> G{Complete & correct?}
+  G -- no --> H[HR asks: missing receipt, times, meals, private days]
+  H --> I[Traveller answers / resubmits]
+  I --> F
+  G -- yes --> J[HR calculates amounts]
+  J --> K[Payment via finance system]
+  style H fill:#fef3f2,stroke:#b42318
+  style I fill:#fef3f2,stroke:#b42318

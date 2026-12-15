@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Travel Refund Assistant – HR review</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header><h1>HR review</h1><span class="badge">prototype · synthetic data</span><span class="badge b-info">travellers shown as pseudonyms</span><span class="sp"></span><span id="user" style="font-size:14px"></span></header>
+<main>
+  <div class="split">
+    <section class="card"><h2>Claims</h2>
+      <select id="filter"><option value="submitted">Submitted</option><option value="">All</option><option value="returned">Returned</option><option value="reviewed">Checked</option><option value="draft">Draft</option></select>
+      <div class="list" id="list" style="margin-top:8px"></div></section>
+    <section id="detail"><div class="card muted">Select a claim.</div></section>
+  </div>
+</main>
+<div class="toast" id="toast"></div>
+<dialog id="sec-dlg" style="max-width:640px;border:1px solid var(--line);border-radius:10px"><h3 id="sec-title" style="margin-top:0"></h3><div class="muted" id="sec-doc"></div><pre id="sec-text"></pre><button onclick="this.closest('dialog').close()">Close</button></dialog>
+<script src="common.js"></script>
+<script>
+let sel = null;
+async function loadList() {
+  const f = $("#filter").value;
+  const cases = (await api("GET", "/api/cases")).filter((c) => !f || c.status === f);
+  $("#list").innerHTML = cases.map((c) => `<div class="item ${c.id === sel ? "sel" : ""}" onclick="open_('${c.id}')">
+    <b>${esc(c.traveller)}</b> · ${esc(c.destination)}<br><span class="muted">${dDE(c.start)} · ${c.receipts} receipts · ${eur(c.total)}</span>
+    ${c.warnings ? `<span class="badge b-warn">${c.warnings} issues</span>` : '<span class="badge b-ok">no issues</span>'}
+    <span class="badge">${c.status}</span></div>`).join("") || '<p class="muted">No claims.</p>';
+}
+$("#filter").onchange = loadList;
+
+async function open_(id) {
+  sel = id; loadList();
+  const c = await api("GET", "/api/cases/" + id);
+  const a = c.application, f = c.facts;
+  const name = (rid) => (c.receipts.find((r) => r.id === rid) || {}).filename || rid;
+  const srcs = (l) => l.map((s) => `<span class="src" onclick="document.getElementById('h-${s}').open=true;document.getElementById('h-${s}').scrollIntoView()">${esc(name(s))}</span>`).join(" ");
+  $("#detail").innerHTML = `
+  <div class="card"><h2>${esc(a.traveller)} – ${esc(a.destination)} <span class="badge">${c.status}</span></h2>
+    <div class="grid">
+      <div><div class="muted">Purpose</div>${esc(a.purpose)}</div>
+      <div><div class="muted">Approved</div>${dDE(a.planned_start)} – ${dDE(a.planned_end)}</div>
+      <div><div class="muted">Actual</div>${dtDE(f.departure_time)} – ${dtDE(f.return_time)}</div>
+      <div><div class="muted">Private days</div>${f.private_days.map(dDE).join(", ") || "none"}</div>
+    </div></div>
+  <div class="card"><h2>Points to check</h2>${c.claim.issues.map((i) => `<div class="issue ${i.severity}"><b>${i.severity}</b> · ${esc(i.message)} ${srcs(i.sources)}</div>`).join("") || '<p class="muted">No issues flagged by the rules.</p>'}
+    ${c.receipts.filter((r) => !r.verified_by_traveller).length ? `<div class="issue warning">${c.receipts.filter((r) => !r.verified_by_traveller).length} receipt(s) not confirmed by the traveller.</div>` : ""}</div>
+  <div class="card"><h2>Calculation</h2>
+    <table><thead><tr><th>Day</th><th>Item</th><th>Rule & explanation</th><th class="num">€</th></tr></thead><tbody>
+    ${c.claim.lines.map((l) => `<tr><td>${l.day ? dDE(l.day) : "–"}</td><td>${esc(l.description)}</td><td><code>${esc(l.rule_id)}</code> ${esc(l.explanation)} ${srcs(l.sources)} ${cites(l.citations)}</td><td class="num">${eur(l.amount)}</td></tr>`).join("")}
+    <tr><td></td><td><b>Total</b></td><td class="muted">${esc(c.claim.rules_version)}</td><td class="num total">${eur(c.claim.total)}</td></tr></tbody></table></div>
+  <div class="card"><h2>Receipts</h2>${c.receipts.map((r) => `<details id="h-${r.id}"><summary><b>${esc(r.filename)}</b> · ${CAT[r.category]} · ${r.amount ?? "?"} ${r.currency}
+      ${r.verified_by_traveller ? '<span class="badge b-ok">confirmed by traveller</span>' : '<span class="badge b-warn">not confirmed</span>'} ${r.excluded ? '<span class="badge b-bad">excluded</span>' : ""}
+      ${Object.keys(r.pii_masked || {}).length ? `<span class="badge b-info" title="${esc(Object.entries(r.pii_masked).map(([k, v]) => k + " ×" + v).join(", "))}">🔒 personal data masked</span>` : ""}</summary>
+      <table><tr><th>Field</th><th>Value</th><th>Source</th><th>Evidence</th></tr>
+      ${Object.entries(r.evidence).map(([k, e]) => `<tr><td>${esc(k)}</td><td>${esc(k.startsWith("meals.") ? r.meals_included[k.slice(6)] : r[k] ?? "")}</td><td>${esc(e.source)} ${confBadge(e)}</td><td class="muted">${esc(e.snippet || "")} ${esc(e.note || "")}</td></tr>`).join("")}</table>
+      <pre>${esc(r.raw_text)}</pre></details>`).join("")}</div>
+  <div class="card"><h2>Traveller answers</h2>${c.questions.filter((q) => q.answer !== null).map((q) => `<div>${esc(q.text)} → <b>${esc(JSON.stringify(q.answer))}</b></div>`).join("") || '<p class="muted">none</p>'}</div>
+  <div class="card"><h2>Decision</h2>
+    <p class="muted">The assistant does not approve or pay. Record your check result here; payment happens in the regular HR system.</p>
+    <textarea id="note" rows="3" style="width:100%" placeholder="Note to the traveller (required when returning)"></textarea>
+    <div class="row" style="margin-top:8px">
+      <button onclick="review('return')">Return to traveller</button>
+      <button class="primary" onclick="review('reviewed')">Mark as checked</button>
+      <a href="/api/cases/${c.id}/handover" target="_blank">Handover summary (Markdown)</a></div></div>
+  <div class="card"><h2>Audit log</h2><table>${c.audit.map((x) => `<tr><td class="muted">${dtDE(x.at)}</td><td>${esc(x.actor)}</td><td>${esc(x.action)}</td><td class="muted">${esc(JSON.stringify(x.detail))}</td></tr>`).join("")}</table></div>`;
+}
+async function review(action) {
+  const note = $("#note").value;
+  if (action === "return" && !note) return toast("Please add a note for the traveller.");
+  await api("POST", `/api/cases/${sel}/review`, { action, note });
+  toast(action === "return" ? "Returned to traveller" : "Marked as checked"); open_(sel);
+}
+whoami("hr").then(loadList);
+</script>
+</body>
+</html>

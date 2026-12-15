@@ -1,0 +1,13 @@
+Hotel Isarblick
+Isarstraße 5, 80000 München
+Rechnung Nr. 44812
+Gast: Max Beispiel
+Rechnungsadresse: Herr Dr. Max Beispiel, Lindenweg 12, 34117 Kassel
+E-Mail: max.beispiel@example.org  Tel.: +49 30 1234567
+Rechnungsdatum: 14.03.2027
+Anreise: 10.03.2027
+Abreise: 14.03.2027
+4 Nächte Einzelzimmer à 118,00 €
+Zwischensumme 441,12 €
+Gesamtbetrag 472,00 €
+Bezahlt mit Kreditkarte 4111 1111 1111 1111

@@ -1,0 +1,14 @@
+flowchart TD
+  A([Trip done]) --> B[Traveller uploads receipts + trip data]
+  B --> C[["Assistant: OCR → masking → hybrid extraction → timeline → rules"]]
+  C --> D[Traveller checks flagged fields, answers targeted questions]
+  D --> E{Blocking issues left?}
+  E -- yes --> D
+  E -- no --> F[Submit]
+  F --> G[HR reviews draft with evidence + citations]
+  G --> H{OK?}
+  H -- no, with note --> D
+  H -- yes --> I[HR marks as checked]
+  I --> J[Payment via existing finance system — unchanged]
+  style D fill:#ecfdf3,stroke:#067647
+  style C fill:#eef2ff,stroke:#4f46e5
